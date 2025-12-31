@@ -1,0 +1,252 @@
+{% extends 'layout.html' %}
+{% block title %}Contact Us - DjPharm{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Contact Us</h1>
+                <p class="lead mb-4">
+                    Get in touch with our healthcare experts. We're here to help you with all your
+                    pharmaceutical and health-related queries.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-telephone-fill fs-4 me-3"></i>
+                        <div>
+                            <div class="fw-bold">Call Us</div>
+                            <div>+92 (312) 3456789</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-envelope-fill fs-4 me-3"></i>
+                        <div>
+                            <div class="fw-bold">Email Us</div>
+                            <div>info@djpharm.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                     alt="Contact Us" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information Cards -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-geo-alt text-primary fs-2"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Visit Our Store</h5>
+                        <p class="card-text text-muted mb-3">
+                            DjPharm Karachi<br>
+                            Main Boulevard, DHA Phase 5<br>
+                            Karachi, Pakistan
+                        </p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-geo-alt me-1"></i>Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-clock text-success fs-2"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Opening Hours</h5>
+                        <div class="text-muted mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Monday - Friday</span>
+                                <span>8:00 AM - 10:00 PM</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Saturday</span>
+                                <span>9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Sunday</span>
+                                <span>10:00 AM - 6:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="badge bg-success">Open Now</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-chat-dots text-info fs-2"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Quick Support</h5>
+                        <p class="card-text text-muted mb-3">
+                            Need immediate assistance?<br>
+                            Our support team is available 24/7<br>
+                            for urgent queries.
+                        </p>
+                        <a href="#" class="btn btn-outline-info btn-sm">
+                            <i class="bi bi-chat-dots me-1"></i>Live Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form and Map -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold mb-4">Send us a Message</h3>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="">Choose a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="prescription">Prescription Help</option>
+                                    <option value="order">Order Support</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" rows="5" required
+                                          placeholder="Please describe your inquiry in detail..."></textarea>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for health tips and offers
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="bi bi-send me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map and Additional Info -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <!-- Placeholder for map -->
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <div class="text-center">
+                                <i class="bi bi-geo-alt text-muted fs-1 mb-3"></i>
+                                <h5 class="text-muted">Interactive Map</h5>
+                                <p class="text-muted small">Map integration would go here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Contact Options -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="bi bi-whatsapp text-success fs-2 mb-2"></i>
+                                <h6 class="fw-bold mb-1">WhatsApp</h6>
+                                <p class="small text-muted mb-2">Quick responses</p>
+                                <a href="#" class="btn btn-success btn-sm w-100">
+                                    <i class="bi bi-whatsapp me-1"></i>Chat Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="bi bi-telephone text-primary fs-2 mb-2"></i>
+                                <h6 class="fw-bold mb-1">Call Center</h6>
+                                <p class="small text-muted mb-2">24/7 Support</p>
+                                <a href="#" class="btn btn-primary btn-sm w-100">
+                                    <i class="bi bi-telephone me-1"></i>Call Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Link -->
+                <div class="card border-0 shadow-sm mt-3">
+                    <div class="card-body text-center p-3">
+                        <i class="bi bi-question-circle text-info fs-2 mb-2"></i>
+                        <h6 class="fw-bold mb-1">Frequently Asked Questions</h6>
+                        <p class="small text-muted mb-2">Find quick answers to common questions</p>
+                        <a href="#" class="btn btn-outline-info btn-sm w-100">
+                            <i class="bi bi-question-circle me-1"></i>View FAQ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Contact -->
+<section class="bg-danger text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-1">Medical Emergency?</h5>
+                <p class="mb-0">For medical emergencies, please call emergency services immediately.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="#" class="btn btn-light">
+                    <i class="bi bi-telephone me-2"></i>Emergency: 1122
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,270 @@
+{% extends 'layout.html' %}
+{% block title %}Home - DjPharm{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.8)), 
+                    url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        margin-top: -20px;
+        border-radius: 0 0 30px 30px;
+    }
+    
+    /* Cards Hover Effects */
+    .feature-card {
+        transition: transform 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    /* Services Icons */
+    .service-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+    
+    /* About Us Section */
+    .about-section {
+        background-color: #f8f9fa;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .about-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230d6efd' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    
+    /* Stats Cards */
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    /* Feature List */
+    .feature-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .feature-list li:last-child {
+        border-bottom: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Your Trusted Online Pharmacy</h1>
+                <p class="lead mb-4">DjPharm delivers quality medicines, health products, and professional pharmaceutical services right to your doorstep.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#" class="btn btn-light btn-lg px-4">
+                        <i class="bi bi-capsule me-2"></i>Shop Medicines
+                    </a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-telephone me-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card shadow-lg mt-4 mt-lg-0">
+                    <div class="card-body p-4">
+                        <h4 class="card-title mb-4">Quick Prescription Upload</h4>
+                        <div class="text-center mb-4">
+                            <div class="border rounded p-5 bg-light mb-3">
+                                <i class="bi bi-cloud-arrow-up display-4 text-primary"></i>
+                                <p class="mt-3">Upload prescription for quick processing</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                            <i class="bi bi-upload me-2"></i>Upload Prescription
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="bi bi-shield-check display-6 text-primary mb-3"></i>
+                    <h3 class="fw-bold">5,000+</h3>
+                    <p class="text-muted mb-0">Medicines</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="bi bi-truck display-6 text-success mb-3"></i>
+                    <h3 class="fw-bold">24/7</h3>
+                    <p class="text-muted mb-0">Delivery</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="bi bi-people display-6 text-warning mb-3"></i>
+                    <h3 class="fw-bold">50K+</h3>
+                    <p class="text-muted mb-0">Customers</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="bi bi-award display-6 text-danger mb-3"></i>
+                    <h3 class="fw-bold">15+</h3>
+                    <p class="text-muted mb-0">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold mb-3">Our Services</h2>
+                <p class="text-muted">Comprehensive healthcare solutions for everyone</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card card h-100 p-4 text-center">
+                    <div class="service-icon">
+                        <i class="bi bi-capsule-pill text-white fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Online Pharmacy</h5>
+                    <p>Order prescription and OTC medicines online with home delivery</p>
+                    <a href="#" class="btn btn-outline-primary mt-2">Shop Now</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card card h-100 p-4 text-center">
+                    <div class="service-icon">
+                        <i class="bi bi-chat-dots text-white fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Doctor Consultation</h5>
+                    <p>Connect with licensed doctors online for medical advice</p>
+                    <a href="#" class="btn btn-outline-primary mt-2">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card card h-100 p-4 text-center">
+                    <div class="service-icon">
+                        <i class="bi bi-file-medical text-white fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold mt-3">Prescription Management</h5>
+                    <p>Upload, store and manage your prescriptions digitally</p>
+                    <button class="btn btn-outline-primary mt-2" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<!-- Upload Prescription Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Prescription</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="prescriptionFile" class="form-label">Select Prescription Image</label>
+                        <input class="form-control" type="file" id="prescriptionFile">
+                        <div class="form-text">Upload clear image of your prescription (JPG, PNG, PDF)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="doctorName" class="form-label">Doctor's Name</label>
+                        <input type="text" class="form-control" id="doctorName">
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Additional Notes</label>
+                        <textarea class="form-control" id="notes" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Upload & Process</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Ready to Get Started?</h2>
+        <p class="lead mb-4">Browse our extensive collection of medicines and healthcare products.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="#" class="btn btn-light btn-lg px-4">
+                <i class="bi bi-capsule me-2"></i>View All Medicines
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-headset me-2"></i>Need Help?
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Prescription upload modal handling
+    document.getElementById('prescriptionFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const fileSize = (file.size / 1024 / 1024).toFixed(2); // MB
+            if (fileSize > 5) {
+                alert('File size should be less than 5MB');
+                this.value = '';
+            }
+        }
+    });
+</script>
+{% endblock %}

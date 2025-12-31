@@ -1,0 +1,594 @@
+{% extends 'layout.html' %}
+{% block title %}Medicines - DjPharm{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Medicine Page Styles */
+    .medicine-hero {
+        background: linear-gradient(rgba(13, 110, 253, 0.05), rgba(13, 110, 253, 0.05));
+        padding: 60px 0;
+        border-radius: 0 0 30px 30px;
+    }
+    
+    .medicine-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .medicine-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .medicine-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 15px 15px 0 0;
+        padding: 20px;
+        background: #f8f9fa;
+    }
+    
+    .prescription-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .stock-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #198754;
+    }
+    
+    .original-price {
+        text-decoration: line-through;
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+    
+    .category-filter {
+        border-radius: 50px;
+        padding: 8px 20px;
+        margin: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .category-filter:hover {
+        background-color: #e9ecef;
+        cursor: pointer;
+    }
+    
+    .category-filter.active {
+        background-color: #0d6efd;
+        color: white;
+    }
+    
+    .search-box {
+        border-radius: 50px;
+        padding: 12px 25px;
+        border: 2px solid #dee2e6;
+        transition: all 0.3s ease;
+    }
+    
+    .search-box:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .quantity-control {
+        width: 120px;
+    }
+    
+    .quantity-control input {
+        text-align: center;
+        border: none;
+        background: transparent;
+        width: 40px;
+    }
+    
+    .quantity-control button {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 1px solid #dee2e6;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .medicine-detail-icon {
+        width: 40px;
+        height: 40px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+    
+    .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 3px;
+        border: none;
+        color: #495057;
+    }
+    
+    .pagination .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+    
+    .filter-sidebar {
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+        border-radius: 15px;
+    }
+    
+    .prescription-help {
+        margin-top: 20px;
+    }
+    
+    @media (max-width: 992px) {
+        .filter-sidebar {
+            position: static;
+        }
+        
+        .prescription-help {
+            margin-top: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="medicine-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="fw-bold mb-3">Medicines & Healthcare Products</h1>
+                <p class="lead text-muted mb-4">Browse our extensive collection of trusted medicines, wellness products, and medical supplies.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex align-items-center justify-content-lg-end">
+                    <span class="badge bg-success me-2 p-2">
+                        <i class="bi bi-shield-check me-1"></i>Verified Medicines
+                    </span>
+                    <span class="badge bg-primary p-2">
+                        <i class="bi bi-truck me-1"></i>Free Delivery
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Categories -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex flex-wrap">
+                    <span class="category-filter active" data-filter="all">
+                        <i class="bi bi-grid me-1"></i>All Products
+                    </span>
+                    <span class="category-filter" data-filter="prescription">
+                        <i class="bi bi-file-medical me-1"></i>Prescription
+                    </span>
+                    <span class="category-filter" data-filter="otc">
+                        <i class="bi bi-capsule me-1"></i>OTC Medicines
+                    </span>
+                    <span class="category-filter" data-filter="wellness">
+                        <i class="bi bi-droplet me-1"></i>Wellness
+                    </span>
+                    <span class="category-filter" data-filter="personal-care">
+                        <i class="bi bi-heart-pulse me-1"></i>Personal Care
+                    </span>
+                    <span class="category-filter" data-filter="devices">
+                        <i class="bi bi-thermometer me-1"></i>Medical Devices
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3 mb-5 mb-lg-0">
+                <form method="GET" action="{% url 'medicines' %}" id="filterForm">
+                    <div class="card border-0 shadow-sm filter-sidebar">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4">Filter By</h5>
+                            
+                            <!-- Search -->
+                            <div class="mb-4">
+                                <label class="form-label fw-medium">Search Medicines</label>
+                                <div class="input-group search-box">
+                                    <span class="input-group-text border-0 bg-transparent">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" name="search" class="form-control border-0" placeholder="Medicine name..." value="{{ search_query }}">
+                                </div>
+                            </div>
+                            
+                            <!-- Price Range -->
+                            <div class="mb-4">
+                                <label class="form-label fw-medium">Price Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" name="min_price" class="form-control form-control-sm" placeholder="Min" value="{{ min_price }}" step="0.01">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" name="max_price" class="form-control form-control-sm" placeholder="Max" value="{{ max_price }}" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Availability -->
+                            <div class="mb-4">
+                                <label class="form-label fw-medium">Availability</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="in_stock" value="true" id="stock-in" {% if in_stock == 'true' %}checked{% endif %}>
+                                    <label class="form-check-label" for="stock-in">In Stock Only</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Sort By (moved inside form) -->
+                            <div class="mb-4">
+                                <label class="form-label fw-medium">Sort By</label>
+                                <select name="sort" class="form-select form-select-sm">
+                                    <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name A-Z</option>
+                                    <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                                    <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                            <a href="{% url 'medicines' %}" class="btn btn-outline-secondary w-100 mt-2">Reset All</a>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Prescription Help -->
+                <div class="card border-0 shadow-sm mt-4 prescription-help">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold mb-3">Need a Prescription?</h6>
+                        <p class="small text-muted mb-3">Upload your prescription or consult with our doctors online.</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                            <i class="bi bi-cloud-upload me-1"></i>Upload Prescription
+                        </a>
+                        <a href="#" class="btn btn-outline-success btn-sm w-100">
+                            <i class="bi bi-camera-video me-1"></i>Online Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Medicine Grid -->
+            <div class="col-lg-9">
+                <!-- Sort and View Options -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body py-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <p class="mb-0 text-muted">Showing <span class="fw-bold">{{ medicines|length }}</span> of <span class="fw-bold">{{ total_count }}</span> products</p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm active">
+                                        <i class="bi bi-grid"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-list"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medicine Cards Grid -->
+                <div class="row g-4" id="medicineGrid">
+                    {% for medicine in medicines %}
+                    <div class="col-xl-4 col-lg-6 col-md-6" data-category="otc">
+                        <div class="medicine-card card">
+                            <div class="position-relative">
+                                {% if medicine.stock > 0 %}
+                                    <span class="badge bg-success stock-badge">In Stock</span>
+                                {% else %}
+                                    <span class="badge bg-danger stock-badge">Out of Stock</span>
+                                {% endif %}
+                                {% if medicine.img %}
+                                    <img src="{{ medicine.img.url }}" class="card-img-top" alt="{{ medicine.name }}">
+                                {% else %}
+                                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                         class="card-img-top" alt="{{ medicine.name }}">
+                                {% endif %}
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">{{ medicine.name }}</h5>
+                                <p class="card-text small text-muted mb-2">{{ medicine.description }}</p>
+                                
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="medicine-detail-icon">
+                                        <i class="bi bi-capsule text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="small mb-0">Stock</p>
+                                        <p class="mb-0 fw-medium">{{ medicine.stock }} units</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <span class="price-tag">${{ medicine.price }}</span>
+                                    </div>
+                                    <div class="text-warning small">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                        <span class="text-muted">(4.5)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    {% if medicine.stock > 0 %}
+                                    <div class="quantity-control d-flex align-items-center border rounded-pill px-3">
+                                        <button class="btn btn-sm p-0 decrement">
+                                            <i class="bi bi-dash"></i>
+                                        </button>
+                                        <input type="text" value="1" class="border-0" data-medicine-id="{{ medicine.id }}">
+                                        <button class="btn btn-sm p-0 increment">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-primary add-to-cart" data-medicine-id="{{ medicine.id }}">
+                                        <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                                    </button>
+                                    {% else %}
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        <i class="bi bi-x-circle me-1"></i>Out of Stock
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                                <i class="bi bi-search text-muted display-6"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">No Medicines Found</h4>
+                            <p class="text-muted mb-4">Try adjusting your search or filter to find what you're looking for.</p>
+                            <button class="btn btn-primary" onclick="resetFilters()">Reset All Filters</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Medicine pagination" class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prescription Required Modal -->
+<div class="modal fade" id="prescriptionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Prescription Required</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                        <i class="bi bi-file-medical text-primary display-6"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">This medicine requires a valid prescription</h5>
+                    <p class="text-muted">For your safety, prescription medicines can only be dispensed with a valid prescription from a registered medical practitioner.</p>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                        <i class="bi bi-cloud-upload me-2"></i>Upload Prescription
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i class="bi bi-camera-video me-2"></i>Consult Doctor Online
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Prescription Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Prescription</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="uploadFile" class="form-label">Select Prescription File</label>
+                        <input class="form-control" type="file" id="uploadFile" accept=".jpg,.jpeg,.png,.pdf">
+                        <div class="form-text">Upload clear image or PDF of your prescription</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="doctorName" class="form-label">Doctor's Name</label>
+                        <input type="text" class="form-control" id="doctorName" placeholder="Dr. John Smith">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date of Prescription</label>
+                            <input type="date" class="form-control" id="date">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="validity" class="form-label">Validity (Days)</label>
+                            <select class="form-select" id="validity">
+                                <option selected>30 days</option>
+                                <option>60 days</option>
+                                <option>90 days</option>
+                                <option>180 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Additional Notes (Optional)</label>
+                        <textarea class="form-control" id="notes" rows="3" placeholder="Any special instructions..."></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="termsCheck">
+                        <label class="form-check-label" for="termsCheck">
+                            I confirm that this prescription is valid and issued to me
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Upload & Process</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Empty State (handled in template) -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Quantity controls
+    document.querySelectorAll('.increment').forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('input');
+            let currentValue = parseInt(input.value) || 1;
+            input.value = currentValue + 1;
+        });
+    });
+    
+    document.querySelectorAll('.decrement').forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('input');
+            let currentValue = parseInt(input.value) || 1;
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+            }
+        });
+    });
+    
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            const medicineId = this.getAttribute('data-medicine-id');
+            const quantityInput = this.closest('.card-body').querySelector('input[data-medicine-id="' + medicineId + '"]');
+            const quantity = quantityInput ? parseInt(quantityInput.value) || 1 : 1;
+            const medicineName = this.closest('.card-body').querySelector('.card-title').textContent;
+            
+            // Show success message
+            showToast(`${quantity} x ${medicineName} added to cart!`, 'success');
+            
+            // Update cart count (you can implement this with session/localStorage or AJAX)
+            updateCartCount(quantity);
+        });
+    });
+    
+    // Auto-submit search on enter
+    const searchInput = document.querySelector('input[name="search"]');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('filterForm').submit();
+            }
+        });
+    }
+});
+
+function showToast(message, type = 'success') {
+    const toastContainer = document.createElement('div');
+    toastContainer.className = 'position-fixed top-0 end-0 p-3';
+    toastContainer.style.zIndex = '9999';
+    
+    const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+    toastContainer.innerHTML = `
+        <div class="toast show align-items-center text-white ${bgClass} border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="this.parentElement.parentElement.remove()"></button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(toastContainer);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        if (toastContainer.parentElement) {
+            toastContainer.remove();
+        }
+    }, 3000);
+}
+
+function updateCartCount(quantity) {
+    // This is a placeholder - implement actual cart functionality
+    const cartBadge = document.querySelector('.navbar .badge');
+    if (cartBadge) {
+        let currentCount = parseInt(cartBadge.textContent) || 0;
+        cartBadge.textContent = currentCount + quantity;
+        cartBadge.style.display = 'inline-block';
+    }
+}
+
+function resetFilters() {
+    window.location.href = '{% url "medicines" %}';
+}
+</script>
+{% endblock %}
